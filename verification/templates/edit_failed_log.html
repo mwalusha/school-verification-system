@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Failed Rows from "{{ log.file_name }}"</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                {% if failed_rows %}
+                    {% for key in failed_rows.0.keys %}
+                        <th>{{ key|capfirst }}</th>
+                    {% endfor %}
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in failed_rows %}
+            <tr>
+                {% for key, value in row.items %}
+                    <td>
+                        <input type="text" name="{{ forloop.parentloop.counter0 }}_{{ key }}" value="{{ value }}" style="width:150px;">
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    <button type="submit" style="padding:8px 16px; background-color:#28a745; color:white; border:none; border-radius:4px;">
+        Save & Prepare for Re-upload
+    </button>
+</form>
+
+{% endblock %}
+

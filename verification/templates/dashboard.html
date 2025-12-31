@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MOE Analytics Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 30px;
+            background: #f1f4f8;
+            color: #333;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+
+        h3 {
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-size: 18px;
+            border-left: 4px solid #0d6efd;
+            padding-left: 10px;
+        }
+
+        /* ===== ACTION BAR ===== */
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .actions a {
+            padding: 10px 16px;
+            background: #0d6efd;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+
+        .actions a:hover {
+            background: #084298;
+        }
+
+        .export {
+            background: #198754;
+        }
+
+        .export:hover {
+            background: #146c43;
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            margin-top: 10px;
+        }
+
+        /* ===== ROW ===== */
+        .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .row:hover {
+            background: #f8f9fa;
+        }
+
+        .row strong {
+            color: #0d6efd;
+        }
+
+        /* ===== SEPARATOR ===== */
+        hr {
+            margin: 40px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+
+        /* ===== SMALL EXPORT BUTTON ===== */
+        .section-export {
+            margin-bottom: 6px;
+        }
+
+        .section-export a {
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 4px;
+        }
+
+        /* ===== EMPTY TEXT ===== */
+        .empty {
+            padding: 10px;
+            color: #777;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📊 MOE Analytics Dashboard</h2>
+
+<div class="actions">
+    <a href="{% url 'upload_students_and_institutions' %}">Upload Data</a>
+    <a href="{% url 'import_status' %}">Import History</a>
+    <a class="export" href="{% url 'export_all_students' %}">Export All Students</a>
+</div>
+
+<hr>
+
+<!-- ===================== STUDENTS ===================== -->
+
+<h3>👨‍🎓 Students by County</h3>
+<div class="section-export">
+    <a class="export" href="{% url 'export_by_county' %}">Export</a>
+</div>
+<div class="card">
+    {% for row in by_county %}
+        <div class="row">
+            <span>{{ row.county|default:"Unknown County" }}</span>
+            <strong>{{ row.total }}</strong>
+        </div>
+    {% empty %}
+        <div class="empty">No data available</div>
+    {% endfor %}
+</div>
+
+<h3>🏫 Students by School Level</h3>
+<div class="section-export">
+    <a class="export" href="{% url 'export_by_level' %}">Export</a>
+</div>
+<div class="card">
+    {% for row in by_level %}
+        <div class="row">
+            <span>{{ row.school_level|default:"Unknown Level" }}</span>
+            <strong>{{ row.total }}</strong>
+        </div>
+    {% empty %}
+        <div class="empty">No data available</div>
+    {% endfor %}
+</div>
+
+<h3>🏫 Students by School Type</h3>
+<div class="section-export">
+    <a class="export" href="{% url 'export_by_type' %}">Export</a>
+</div>
+<div class="card">
+    {% for row in by_type %}
+        <div class="row">
+            <span>{{ row.school_type|default:"Unknown Type" }}</span>
+            <strong>{{ row.total }}</strong>
+        </div>
+    {% empty %}
+        <div class="empty">No data available</div>
+    {% endfor %}
+</div>
+
+<h3>🚻 Gender Distribution</h3>
+<div class="section-export">
+    <a class="export" href="{% url 'export_by_gender' %}">Export</a>
+</div>
+<div class="card">
+    {% for row in gender_split %}
+        <div class="row">
+            <span>{{ row.gender|default:"Not Set" }}</span>
+            <strong>{{ row.total }}</strong>
+        </div>
+    {% empty %}
+        <div class="empty">No data available</div>
+    {% endfor %}
+</div>
+
+<hr>
+
+<!-- ===================== SCHOOLS ===================== -->
+
+<h3>🏫 Total Schools</h3>
+<div class="card">
+    <div class="row">
+        <span>Total Registered Institutions</span>
+        <strong>{{ total_schools }}</strong>
+    </div>
+</div>
+
+<h3>🏫 Schools by County</h3>
+<div class="section-export">
+    <a class="export" href="{% url 'export_schools_by_county' %}">Export</a>
+</div>
+<div class="card">
+    {% for row in schools_by_county %}
+        <div class="row">
+            <span>{{ row.county|default:"Unknown County" }}</span>
+            <strong>{{ row.total }}</strong>
+        </div>
+    {% empty %}
+        <div class="empty">No data available</div>
+    {% endfor %}
+</div>
+
+<h3>🏫 Schools by Level</h3>
+<div class="section-export">
+    <a class="export" href="{% url 'export_schools_by_level' %}">Export</a>
+</div>
+<div class="card">
+    {% for row in schools_by_level %}
+        <div class="row">
+            <span>{{ row.school_level|default:"Unknown Level" }}</span>
+            <strong>{{ row.total }}</strong>
+        </div>
+    {% empty %}
+        <div class="empty">No data available</div>
+    {% endfor %}
+</div>
+
+<h3>🏫 Schools by Type</h3>
+<div class="section-export">
+    <a class="export" href="{% url 'export_schools_by_type' %}">Export</a>
+</div>
+<div class="card">
+    {% for row in schools_by_type %}
+        <div class="row">
+            <span>{{ row.school_type|default:"Unknown Type" }}</span>
+            <strong>{{ row.total }}</strong>
+        </div>
+    {% empty %}
+        <div class="empty">No data available</div>
+    {% endfor %}
+</div>
+
+<h3>📚 Students per School (Top Heavy)</h3>
+<div class="section-export">
+    <a class="export" href="{% url 'export_students_per_school' %}">Export</a>
+</div>
+<div class="card">
+    {% for school in students_per_school %}
+        <div class="row">
+            <span>{{ school.institution_name }}</span>
+            <strong>{{ school.total_students }}</strong>
+        </div>
+    {% empty %}
+        <div class="empty">No data available</div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
+
+

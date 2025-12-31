@@ -1,0 +1,9 @@
+{% load jazzmin %}
+{% jazzmin_paginator_number page.number page.paginator %}
+
+
+{% extends "admin/base_site.html" %}
+{% block extrahead %}
+    {{ block.super }}
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.2/dist/cyborg/bootstrap.min.css" rel="stylesheet">
+{% endblock %}

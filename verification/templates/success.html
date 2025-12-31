@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Success{% endblock %}
+{% block header %}Upload Complete{% endblock %}
+
+{% block content %}
+<p class="success">All data was uploaded successfully!</p>
+<a href="{% url 'upload_students' %}">Upload Another File</a>
+{% endblock %}

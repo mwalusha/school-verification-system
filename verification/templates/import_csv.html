@@ -1,0 +1,7 @@
+<h2>Import Institutions & Students</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="csv_file" required>
+    <button type="submit">Upload</button>
+</form>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}School Verification{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 900px; margin: auto; }
+        .error { color: red; }
+        .success { color: green; }
+        input, button { padding: 10px; margin: 5px 0; width: 100%; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{% block header %}School Verification App{% endblock %}</h1>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
+

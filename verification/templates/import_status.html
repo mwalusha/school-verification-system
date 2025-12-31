@@ -1,0 +1,101 @@
+<div style="overflow-x: auto; max-width: 100%; max-height: 600px; padding: 10px;">
+    <!-- Add More Files Button -->
+    <div style="margin-bottom: 15px; text-align: right;">
+        <a href="{% url 'upload_students_and_institutions' %}" 
+           style="padding:8px 16px; background-color:#28a745; color:white; text-decoration:none; border-radius:4px; font-weight:bold; cursor:pointer;">
+           + Add More Files
+        </a>
+    </div>
+
+    <form method="POST" action="{% url 'delete_selected_import_logs' %}">
+        {% csrf_token %}
+        <div style="margin-bottom: 10px;">
+            <button type="submit" onclick="return confirm('Are you sure you want to delete selected logs?')"
+                    style="padding:8px 16px; background-color:#dc3545; color:white; border:none; border-radius:4px; font-weight:bold; cursor:pointer;">
+                Delete Selected
+            </button>
+        </div>
+
+        <table border="1" width="100%" style="border-collapse: collapse; table-layout: fixed;">
+            <thead style="background-color: #f2f2f2; position: sticky; top: 0; z-index: 3;">
+                <tr>
+                    <th style="padding: 8px; width: 60px; position: sticky; left: 0; background-color:#f2f2f2; z-index: 4;">
+                        <input type="checkbox" id="select-all" onclick="toggleAll(this)">
+                    </th>
+                    <th style="padding: 8px;">File Name</th>
+                    <th style="padding: 8px;">Status</th>
+                    <th style="padding: 8px;">Progress</th>
+                    <th style="padding: 8px;">Total Records</th>
+                    <th style="padding: 8px;">Success</th>
+                    <th style="padding: 8px;">Failed</th>
+                    <th style="padding: 8px;">Errors</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td style="padding: 5px; text-align:center; vertical-align: top; position: sticky; left: 0; background-color:#fff; z-index: 2;">
+                        <input type="checkbox" name="selected_logs" value="{{ log.id }}">
+                    </td>
+                    <td style="padding: 8px; word-wrap: break-word;">{{ log.file_name }}</td>
+                    <td style="padding: 8px;">{{ log.status }}</td>
+                    <td style="padding: 8px;">
+                        <div style="width:100%; background-color:#e0e0e0; border-radius:4px; overflow:hidden;">
+                            <div style="width: {{ log.progress_percent }}%; background-color:#28a745; text-align:center; color:white; font-size:12px;">
+                                {{ log.success_records }} / {{ log.total_records }}
+                            </div>
+                        </div>
+                    </td>
+                    <td style="padding: 8px;">{{ log.total_records }}</td>
+                    <td style="padding: 8px;">{{ log.success_records }}</td>
+                    <td style="padding: 8px;">{{ log.failed_records }}</td>
+                    <td style="padding: 8px; max-width: 200px; text-align:center;">
+                        <pre style="white-space: pre-wrap;">{{ log.failure_messages }}</pre>
+                        {% if log.failed_data %}
+                            <a href="{% url 'edit_failed_log' log.id %}" 
+                               style="padding:4px 8px; background-color:#ffc107; color:black; text-decoration:none; border-radius:4px; font-size:12px;">
+                               View/Edit
+                            </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" style="text-align:center;">No uploads yet</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+</div>
+
+<script>
+    function toggleAll(source) {
+        const checkboxes = document.getElementsByName('selected_logs');
+        for(let i=0; i<checkboxes.length; i++) {
+            checkboxes[i].checked = source.checked;
+        }
+    }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
